@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 
 const Sidebar: React.FC = () => {
   const navigate = useNavigate();
-  const location = useLocation(); // get current route
+  const location = useLocation();
 
   const logout = () => {
     localStorage.removeItem("user");
@@ -16,6 +16,7 @@ const Sidebar: React.FC = () => {
     { name: "Profile", path: "/profile" },
     { name: "Users", path: "/users" },
     { name: "Permissions", path: "/permissions" },
+    { name: "Departments", path: "/departments" },
   ];
 
   return (
@@ -32,7 +33,7 @@ const Sidebar: React.FC = () => {
                 className={`px-3 py-2 rounded-lg transition ${
                   isActive
                     ? "bg-green-100 text-green-700 font-semibold"
-                    : "text-gray-700 hover:text-blue-600 hover:bg-green-100"
+                    : "text-gray-700 hover:bg-green-100"
                 }`}
               >
                 {link.name}

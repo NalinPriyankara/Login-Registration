@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Employee;
+
+class EmployeeController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        return response()->json(
+            Employee::with('department')->get()
+        );
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'first_name' => 'required|string',
+            'last_name' => 'required|string',
+            'email' => 'required|email|unique:employees,email',
+            'department_id' => 'required|exists:departments,id',
+        ]);
+        $emp = Employee::create($data);
+        return response()->json($emp->load('department'), 201);
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        $emp = Employee::with('department')->find($id);
+        if (!$emp) {
+            return response()->json(['message' => 'Employee not found'], 404);
+        }
+        return response()->json($emp);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        $emp = Employee::find($id);
+        if (!$emp) {
+            return response()->json(['message' => 'Employee not found'], 404);
+        }
+        $data = $request->validate([
+            'first_name' => 'sometimes|required|string',
+            'last_name' => 'sometimes|required|string',
+            'email' => 'sometimes|required|email|unique:employees,email,' . $id,
+            'department_id' => 'sometimes|required|exists:departments,id',
+        ]);
+        $emp->update($data);
+        return response()->json($emp->load('department'));
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        $emp = Employee::find($id);
+        if (!$emp) {
+            return response()->json(['message' => 'Employee not found'], 404);
+        }
+        $emp->delete();
+        return response()->json(['message' => 'Employee deleted']);
+    }
+}

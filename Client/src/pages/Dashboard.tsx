@@ -19,9 +19,6 @@ const Dashboard: React.FC = () => {
                         <h2 className="text-xl font-semibold text-gray-700">
                             👋 Hi, <span className="text-green-600">{user?.name}</span>
                         </h2>
-                        <p className="text-gray-500 mt-2">
-                            Welcome back! Here's what's happening today.
-                        </p>
                     </div>
                 </main>
             </div>

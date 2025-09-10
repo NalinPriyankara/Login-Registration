@@ -6,6 +6,7 @@ import Profile from "./pages/Profile"
 import { useEffect, useState } from "react"
 import Users from "./pages/Users"
 import Permissions from "./pages/Permissions"
+import Departments from "./pages/Departments"
 
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/departments" element={<Departments />} />
         {isAuthenticated && (
           <>
             <Route path="/dashboard" element={<Dashboard />} />
