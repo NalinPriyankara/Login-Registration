@@ -14,10 +14,6 @@ const Permissions: React.FC = () => {
         <main className="flex-1 p-6">
           <div className="bg-white shadow-lg rounded-2xl p-6 max-w-3xl mx-auto">
             <h2 className="text-xl font-bold mb-4">Manage Permissions</h2>
-            <p className="text-gray-600 mb-4">
-              Assign or modify roles and access permissions for your users.
-            </p>
-
           </div>
         </main>
       </div>

@@ -59,71 +59,76 @@ const Departments: React.FC = () => {
 
   return (
     <div className="flex h-screen bg-gray-100">
-      <Sidebar />
+        <Sidebar />
 
-      <main className="flex-1 p-6">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-2xl font-bold mb-6">Departments</h1>
+        <div className="flex-1 flex flex-col">
+            <header className="bg-white shadow-sm px-8 py-5 flex items-center justify-between">
+              <h1 className="text-3xl font-bold text-gray-800">Departments</h1>
+            </header>
+            
+            <main className="flex-1 p-6 ">
+              <div className="max-w-5xl mx-auto">
 
-          {errors.length > 0 && (
-            <div className="mb-4 p-3 bg-red-100 border border-red-400">
-              <ul className="list-disc pl-5 space-y-1 text-sm">
-                {errors.map((error, idx) => (
-                  <li key={idx}>{error}</li>
-                ))}
-              </ul>
-            </div>
-          )}
+                {errors.length > 0 && (
+                  <div className="mb-4 p-3 bg-red-100 border border-red-400">
+                      <ul className="list-disc pl-5 space-y-1 text-sm">
+                      {errors.map((error, idx) => (
+                          <li key={idx}>{error}</li>
+                      ))}
+                      </ul>
+                  </div>
+                )}
 
-          <form onSubmit={handleSubmit} className="mb-6 flex gap-2">
-            <input
-              type="text"
-              placeholder="Department Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="border px-3 py-2 rounded w-full"
-            />
-            <button
-              type="submit"
-              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded"
-            >
-              {editingId ? "Update" : "Add"}
-            </button>
-          </form>
+                <form onSubmit={handleSubmit} className="mb-6 flex gap-5">
+                  <input
+                      type="text"
+                      placeholder="Department Name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="border px-3 py-2 rounded w-full"
+                  />
+                  <button
+                      type="submit"
+                      className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded"
+                  >
+                      {editingId ? "Update" : "Add"}
+                  </button>
+                </form>
 
-          <table className="w-full border-collapse border border-gray-300">
-            <thead>
-              <tr className="bg-gray-200">
-                <th className="p-2 border">ID</th>
-                <th className="p-2 border">Name</th>
-                <th className="p-2 border">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {departments.map((dept) => (
-                <tr key={dept.id}>
-                  <td className="p-2 border">{dept.id}</td>
-                  <td className="p-2 border">{dept.name}</td>
-                  <td className="p-2 border flex gap-2">
-                    <button
-                      onClick={() => handleEdit(dept)}
-                      className="bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      onClick={() => handleDelete(dept.id)}
-                      className="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded"
-                    >
-                      Delete
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                <table className="w-full border-collapse border border-gray-300">
+                  <thead>
+                      <tr className="bg-gray-200">
+                      <th className="p-2 border">ID</th>
+                      <th className="p-2 border">Name</th>
+                      <th className="p-2 border">Actions</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      {departments.map((dept) => (
+                      <tr className="border" key={dept.id}>
+                          <td className="p-2 border">{dept.id}</td>
+                          <td className="p-2 border">{dept.name}</td>
+                          <td className="p-2 flex gap-2 items-center justify-center">
+                            <button
+                                onClick={() => handleEdit(dept)}
+                                className="w-18 bg-yellow-600 hover:bg-yellow-700 text-white px-2 py-1 rounded"
+                            >
+                                Edit
+                            </button>
+                            <button
+                                onClick={() => handleDelete(dept.id)}
+                                className="w-18 bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded"
+                            >
+                                Delete
+                            </button>
+                          </td>
+                      </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            </main>
         </div>
-      </main>
     </div>
   );
 };

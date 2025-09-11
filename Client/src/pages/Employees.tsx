@@ -1,0 +1,104 @@
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import type { Employee, Department } from '../types/types';
+import { getEmployees, getDepartments, deleteEmployee } from '../services/authService';
+import Sidebar from '../components/Sidebar';
+
+const Employees: React.FC = () => {
+  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [departments, setDepartments] = useState<Department[]>([]);
+  const navigate = useNavigate();
+
+  const fetchEmployees = async () => {
+    try {
+      const res = await getEmployees();
+      setEmployees(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const fetchDepartments = async () => {
+    try {
+      const res = await getDepartments();
+      setDepartments(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    fetchEmployees();
+    fetchDepartments();
+  }, []);
+
+  const handleDelete = async (id: number) => {
+    if (!confirm('Are you sure you want to delete this employee?')) return;
+    try {
+      await deleteEmployee(id);
+      fetchEmployees();
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  return (
+    <div className="flex h-screen bg-gray-100">
+      <Sidebar />
+      
+      <div className="flex-1 flex flex-col">
+        <header className="bg-white shadow-sm px-8 py-5 flex items-center justify-between">
+          <h1 className="text-3xl font-bold text-gray-800">Employees</h1>
+          <button
+            onClick={() => navigate('/employees/add')}
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded-md"
+          >
+            + Add Employee
+          </button>
+        </header>
+
+        <main className="flex-1 p-6">
+          <table className="w-full border-collapse border border-gray-300 mx-auto max-w-5xl">
+            <thead>
+              <tr className="bg-gray-200">
+                <th className="p-2 border">ID</th>
+                <th className="p-2 border">Name</th>
+                <th className="p-2 border">Email</th>
+                <th className="p-2 border">Department</th>
+                <th className="p-2 border">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {employees.map((emp) => (
+                <tr key={emp.id} className="hover:bg-gray-100 border">
+                  <td className="p-2 border">{emp.id}</td>
+                  <td className="p-2 border">{emp.first_name} {emp.last_name}</td>
+                  <td className="p-2 border">{emp.email}</td>
+                  <td className="p-2 border">
+                    {departments.find((d) => d.id === emp.department_id)?.name}
+                  </td>
+                  <td className="p-2 flex gap-2 justify-center">
+                    <button
+                      onClick={() => navigate(`/employees/edit/${emp.id}`)}
+                      className="w-18 bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => handleDelete(emp.id!)}
+                      className="w-18 bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </main>
+      </div>
+    </div>
+  );
+};
+
+export default Employees;

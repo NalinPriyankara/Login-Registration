@@ -11,3 +11,12 @@ export interface Employee {
     email: string;
     department_id: number;
 }
+
+export interface Project {
+    id?: number;
+    name: string;
+    description?: string;
+    start_date?: string;
+    end_date?: string;
+    employee_id?: number;
+}

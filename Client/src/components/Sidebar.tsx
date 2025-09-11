@@ -17,10 +17,11 @@ const Sidebar: React.FC = () => {
     { name: "Users", path: "/users" },
     { name: "Permissions", path: "/permissions" },
     { name: "Departments", path: "/departments" },
+    { name: "Employees", path: "/employees" },
   ];
 
   return (
-    <aside className="w-64 bg-white shadow-md p-5 flex flex-col justify-between">
+    <aside className="w-64 bg-white shadow-md p-5 flex flex-col justify-between min-h-screen">
       <div>
         <h2 className="text-xl font-bold mb-6 text-green-600">My App</h2>
         <nav className="flex flex-col space-y-3">
@@ -40,14 +41,15 @@ const Sidebar: React.FC = () => {
               </Link>
             );
           })}
-          <button
-            onClick={logout}
-            className="text-left px-3 py-2 rounded-lg hover:bg-red-100 hover:text-red-700 text-gray-700 transition mt-3"
-          >
-            Logout
-          </button>
         </nav>
       </div>
+
+      <button
+        onClick={logout}
+        className="text-left px-3 py-2 rounded-lg hover:bg-red-100 hover:text-red-700 text-gray-700 transition"
+      >
+        Logout
+      </button>
     </aside>
   );
 };
