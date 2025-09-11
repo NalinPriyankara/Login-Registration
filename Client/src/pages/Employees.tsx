@@ -61,7 +61,7 @@ const Employees: React.FC = () => {
           <h1 className="text-3xl font-bold text-gray-800">Employees</h1>
           <button
             onClick={() => navigate('/employees/add')}
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded-md"
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded w-40"
           >
             + Add Employee
           </button>

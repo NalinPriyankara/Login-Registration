@@ -57,7 +57,7 @@ class EmployeeController extends Controller
         $data = $request->validate([
         'first_name' => 'required|string',
         'last_name' => 'required|string',
-        'email' => 'required|email|unique:employees,email' . $emp->id,
+        'email' => 'required|email|unique:employees,email,' . $emp->id,
         'department_id' => 'required|exists:departments,id',
         'project_id' => 'nullable|exists:projects,id',
     ]);

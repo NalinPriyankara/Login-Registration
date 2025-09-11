@@ -40,7 +40,7 @@ const Projects: React.FC = () => {
           <h1 className="text-3xl font-bold text-gray-800">Projects</h1>
           <button
             onClick={() => navigate('/projects/add')}
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded"
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded w-40"
           >
             + Add Project
           </button>
