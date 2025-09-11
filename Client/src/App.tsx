@@ -10,6 +10,9 @@ import Departments from "./pages/Departments"
 import Employees from "./pages/Employees"
 import AddEmployee from "./pages/AddEmployee"
 import EditEmployee from "./pages/EditEmployee"
+import Projects from "./pages/Projects"
+import AddProject from "./pages/AddProject"
+import EditProject from "./pages/EditProject"
 
 
 function App() {
@@ -30,6 +33,9 @@ function App() {
         <Route path="/employees" element={<Employees />} />
         <Route path="/employees/add" element={<AddEmployee />} />
         <Route path="/employees/edit/:id" element={<EditEmployee />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/add" element={<AddProject />} />
+        <Route path="/projects/edit/:id" element={<EditProject />} />
         {isAuthenticated && (
           <>
             <Route path="/dashboard" element={<Dashboard />} />

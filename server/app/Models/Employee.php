@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\Department;
+use App\Models\Project;
 
 class Employee extends Model
 {
@@ -15,6 +17,7 @@ class Employee extends Model
         'last_name',
         'email',
         'department_id',
+        'project_id'
     ];
 
     // Employee belongs to a Department

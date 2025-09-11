@@ -26,7 +26,7 @@ const Register: React.FC = () => {
                 console.log(res.data);
                 localStorage.setItem("user", JSON.stringify(res.data));
                 localStorage.setItem("isAuthenticated", "true");
-                navigate('/login');
+                navigate('/');
             }
         })
     }

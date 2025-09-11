@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { Employee, Department } from '../types/types';
-import { getEmployees, getDepartments, deleteEmployee } from '../services/authService';
+import type { Employee, Department, Project } from '../types/types';
+import { getEmployees, getDepartments, getProjects, deleteEmployee } from '../services/authService';
 import Sidebar from '../components/Sidebar';
 
 const Employees: React.FC = () => {
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [departments, setDepartments] = useState<Department[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
   const navigate = useNavigate();
 
   const fetchEmployees = async () => {
@@ -27,9 +28,19 @@ const Employees: React.FC = () => {
     }
   };
 
+  const fetchProjects = async () => {
+    try {
+      const res = await getProjects();
+      setProjects(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   useEffect(() => {
     fetchEmployees();
     fetchDepartments();
+    fetchProjects();
   }, []);
 
   const handleDelete = async (id: number) => {
@@ -45,7 +56,6 @@ const Employees: React.FC = () => {
   return (
     <div className="flex h-screen bg-gray-100">
       <Sidebar />
-      
       <div className="flex-1 flex flex-col">
         <header className="bg-white shadow-sm px-8 py-5 flex items-center justify-between">
           <h1 className="text-3xl font-bold text-gray-800">Employees</h1>
@@ -65,6 +75,7 @@ const Employees: React.FC = () => {
                 <th className="p-2 border">Name</th>
                 <th className="p-2 border">Email</th>
                 <th className="p-2 border">Department</th>
+                <th className="p-2 border">Project</th>
                 <th className="p-2 border">Actions</th>
               </tr>
             </thead>
@@ -75,12 +86,13 @@ const Employees: React.FC = () => {
                   <td className="p-2 border">{emp.first_name} {emp.last_name}</td>
                   <td className="p-2 border">{emp.email}</td>
                   <td className="p-2 border">
-                    {departments.find((d) => d.id === emp.department_id)?.name}
+                    {departments.find((d) => d.id === emp.department_id)?.name || '-'}
                   </td>
+                  <td className="p-2 border">{emp.project?.name || '-'}</td>
                   <td className="p-2 flex gap-2 justify-center">
                     <button
                       onClick={() => navigate(`/employees/edit/${emp.id}`)}
-                      className="w-18 bg-yellow-500 hover:bg-yellow-600 text-white px-2 py-1 rounded"
+                      className="w-18 bg-yellow-600 hover:bg-yellow-700 text-white px-2 py-1 rounded"
                     >
                       Edit
                     </button>

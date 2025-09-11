@@ -13,7 +13,7 @@ class EmployeeController extends Controller
     public function index()
     {
         return response()->json(
-            Employee::with('department')->get()
+            Employee::with('department', 'project')->get()
         );
     }
 
@@ -27,9 +27,10 @@ class EmployeeController extends Controller
             'last_name' => 'required|string',
             'email' => 'required|email|unique:employees,email',
             'department_id' => 'required|exists:departments,id',
+            'project_id' => 'nullable|exists:projects,id',
         ]);
         $emp = Employee::create($data);
-        return response()->json($emp->load('department'), 201);
+        return response()->json($emp->load('department', 'project'), 201);
     }
 
     /**
@@ -54,14 +55,17 @@ class EmployeeController extends Controller
             return response()->json(['message' => 'Employee not found'], 404);
         }
         $data = $request->validate([
-            'first_name' => 'sometimes|required|string',
-            'last_name' => 'sometimes|required|string',
-            'email' => 'sometimes|required|email|unique:employees,email,' . $id,
-            'department_id' => 'sometimes|required|exists:departments,id',
-        ]);
-        $emp->update($data);
-        return response()->json($emp->load('department'));
-    }
+        'first_name' => 'required|string',
+        'last_name' => 'required|string',
+        'email' => 'required|email|unique:employees,email' . $emp->id,
+        'department_id' => 'required|exists:departments,id',
+        'project_id' => 'nullable|exists:projects,id',
+    ]);
+
+    $emp->update($data);
+
+    return response()->json($emp->load('department', 'project'), 200);
+}
 
     /**
      * Remove the specified resource from storage.

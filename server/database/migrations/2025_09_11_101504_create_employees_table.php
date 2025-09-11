@@ -19,6 +19,10 @@ return new class extends Migration
             $table->foreignId('department_id')
                     ->constrained()
                     ->cascadeOnDelete();
+            $table->foreignId('project_id')
+                    ->nullable()
+                    ->constrained()
+                    ->nullOnDelete();
             $table->timestamps();
         });
     }

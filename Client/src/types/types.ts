@@ -10,6 +10,8 @@ export interface Employee {
     last_name: string;
     email: string;
     department_id: number;
+    project_id?: number;
+    project?: Project;
 }
 
 export interface Project {

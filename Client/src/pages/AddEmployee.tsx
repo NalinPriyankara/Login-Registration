@@ -1,61 +1,74 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { Employee, Department } from '../types/types';
-import { createEmployee, getDepartments } from '../services/authService';
+import type { Employee, Department, Project } from '../types/types';
+import { createEmployee, getDepartments, getProjects } from '../services/authService';
 import Sidebar from '../components/Sidebar';
 
 const AddEmployee: React.FC = () => {
-  const navigate = useNavigate();
-  const [departments, setDepartments] = useState<Department[]>([]);
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [email, setEmail] = useState('');
-  const [departmentId, setDepartmentId] = useState<number>(0);
-  const [errors, setErrors] = useState<string[]>([]);
+    const navigate = useNavigate();
+    const [departments, setDepartments] = useState<Department[]>([]);
+    const [firstName, setFirstName] = useState('');
+    const [lastName, setLastName] = useState('');
+    const [email, setEmail] = useState('');
+    const [departmentId, setDepartmentId] = useState<number>(0);
+    const [errors, setErrors] = useState<string[]>([]);
+    const [projects, setProjects] = useState<Project[]>([]);
+    const [projectId, setProjectId] = useState<number>(0);
 
-  const fetchDepartments = async () => {
-    try {
-      const res = await getDepartments();
-      setDepartments(res.data);
-    } catch (err) {
-      console.error(err);
-    }
-  };
+    const fetchDepartments = async () => {
+        try {
+            const res = await getDepartments();
+            setDepartments(res.data);
+        } catch (err) {
+            console.error(err);
+        }
+        };
 
-  useEffect(() => {
-    fetchDepartments();
-  }, []);
+    const fetchProjects = async () => {
+        try {
+            const res = await getProjects();
+            setProjects(res.data);
+        } catch (err) {
+            console.error(err);
+        }
+    };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+    useEffect(() => {
+        fetchDepartments();
+        fetchProjects();
+    }, []);
+
+    const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrors([]);
 
     if (!firstName || !lastName || !email || departmentId === 0) {
-      setErrors(['All fields are required']);
-      return;
+        setErrors(['All fields are required']);
+        return;
     }
 
     try {
-      const employee: Employee = {
-        first_name: firstName,
-        last_name: lastName,
-        email,
-        department_id: departmentId,
-      };
-      await createEmployee(employee);
-      navigate('/employees');
+        const employee: Employee = {
+            first_name: firstName,
+            last_name: lastName,
+            email,
+            department_id: departmentId,
+            project_id: projectId
+        };
+        await createEmployee(employee);
+        navigate('/employees');
     } catch (err: any) {
-      console.error(err);
-      setErrors(err.response?.data?.errors || ['Something went wrong']);
+        console.error(err);
+        setErrors(err.response?.data?.errors || ['Something went wrong']);
     }
-  };
+    };
 
-  return (
+    return (
     <div className="flex h-screen bg-gray-100">
-      <Sidebar />
-      <div className="flex-1 flex flex-col">
+        <Sidebar />
+        <div className="flex-1 flex flex-col">
         <header className="bg-white shadow-sm px-8 py-5">
-          <h1 className="text-3xl font-bold text-gray-800">Add Employee</h1>
+            <h1 className="text-3xl font-bold text-gray-800">Add Employee</h1>
         </header>
 
         <button
@@ -104,11 +117,22 @@ const AddEmployee: React.FC = () => {
                 >
                     <option value={0}>Select Department</option>
                     {departments.map((d) => (
-                    <option key={d.id} value={d.id}>
-                        {d.name}
-                    </option>
+                        <option key={d.id} value={d.id}>
+                            {d.name}
+                        </option>
                     ))}
                 </select>
+                <select
+                    value={projectId}
+                    onChange={(e) => setProjectId(Number(e.target.value))}
+                    className="border px-3 py-2 rounded col-span-2"
+                    >
+                        <option value={0}>Select Project</option>
+                            {projects.map(p => (
+                        <option key={p.id} value={p.id}>{p.name}</option>
+                    ))}
+                </select>
+
                 <button
                     type="submit"
                     className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded col-span-2"
@@ -117,9 +141,9 @@ const AddEmployee: React.FC = () => {
                 </button>
             </form>
         </main>
-      </div>
+        </div>
     </div>
-  );
+    );
 };
 
 export default AddEmployee;

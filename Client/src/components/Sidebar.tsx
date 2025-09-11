@@ -18,6 +18,7 @@ const Sidebar: React.FC = () => {
     { name: "Permissions", path: "/permissions" },
     { name: "Departments", path: "/departments" },
     { name: "Employees", path: "/employees" },
+    { name: "Projects", path: "/projects" },
   ];
 
   return (
