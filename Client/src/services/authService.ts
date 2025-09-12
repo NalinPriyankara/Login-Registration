@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { Employee, Department, Project } from "../types/types";
+import type { Employee, Department, Project, PaginatedEmployees } from "../types/types";
 
 const APP_URL = 'http://localhost:8000/api';
 
@@ -16,7 +16,10 @@ export const createDepartment = (department: Partial<Department>) => axios.post<
 export const updateDepartment = (id: number, department: Partial<Department>) => axios.put<Department>(`${APP_URL}/departments/${id}`, department);
 export const deleteDepartment = (id: number) => axios.delete(`${APP_URL}/departments/${id}`);
 
-export const getEmployees = () => axios.get<Employee[]>(`${APP_URL}/employees/`);
+//export const getEmployees = () => axios.get<Employee[]>(`${APP_URL}/employees/`);
+export const getEmployees = (page: number = 1) => {
+    return axios.get<PaginatedEmployees>(`${APP_URL}/employees?page=${page}`);
+};
 export const createEmployee = (employee: Employee) => axios.post<Employee>(`${APP_URL}/employees/`, employee);
 export const updateEmployee = (id: number, employee: Employee) => axios.put<Employee>(`${APP_URL}/employees/${id}`, employee);
 export const deleteEmployee = (id: number) => axios.delete(`${APP_URL}/employees/${id}`);

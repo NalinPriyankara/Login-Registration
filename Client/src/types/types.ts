@@ -22,3 +22,10 @@ export interface Project {
     end_date?: string;
     employee_id?: number;
 }
+
+export interface PaginatedEmployees {
+  data: Employee[];
+  current_page: number;
+  last_page: number;
+  total: number;
+}

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { Employee, Department, Project } from '../types/types';
+import type { Employee, Department, Project, PaginatedEmployees } from '../types/types';
 import { getEmployees, getDepartments, getProjects, deleteEmployee } from '../services/authService';
 import Sidebar from '../components/Sidebar';
 
@@ -9,12 +9,17 @@ const Employees: React.FC = () => {
   const [departments, setDepartments] = useState<Department[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [search, setSearch] = useState<string>('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [lastPage, setLastPage] = useState(1);
+
   const navigate = useNavigate();
 
-  const fetchEmployees = async () => {
+  const fetchEmployees = async (page: number = 1) => {
     try {
-      const res = await getEmployees();
-      setEmployees(res.data);
+      const res = await getEmployees(page);
+      setEmployees(res.data.data);
+      setCurrentPage(res.data.current_page);
+      setLastPage(res.data.last_page);
     } catch (err) {
       console.error(err);
     }
@@ -39,7 +44,7 @@ const Employees: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchEmployees();
+    fetchEmployees(1);
     fetchDepartments();
     fetchProjects();
   }, []);
@@ -48,7 +53,7 @@ const Employees: React.FC = () => {
     if (!confirm('Are you sure you want to delete this employee?')) return;
     try {
       await deleteEmployee(id);
-      fetchEmployees();
+      fetchEmployees(currentPage);
     } catch (err) {
       console.error(err);
     }
@@ -67,14 +72,13 @@ const Employees: React.FC = () => {
           <h1 className="text-3xl font-bold text-gray-800">Employees</h1>
           <button
             onClick={() => navigate('/employees/add')}
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded w-45"
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded w-45 cursor-pointer"
           >
             + Add Employee
           </button>
         </header>
 
         <main className="flex-1 p-6">
-
           <div className="mb-4 flex justify-start max-w-5xl mx-auto">
             <input
               type="text"
@@ -102,20 +106,18 @@ const Employees: React.FC = () => {
                   <td className="p-2 border">{emp.id}</td>
                   <td className="p-2 border">{emp.first_name} {emp.last_name}</td>
                   <td className="p-2 border">{emp.email}</td>
-                  <td className="p-2 border">
-                    {departments.find((d) => d.id === emp.department_id)?.name || '-'}
-                  </td>
+                  <td className="p-2 border">{departments.find((d) => d.id === emp.department_id)?.name || '-'}</td>
                   <td className="p-2 border">{emp.project?.name || '-'}</td>
                   <td className="p-2 flex gap-2 justify-center">
                     <button
                       onClick={() => navigate(`/employees/edit/${emp.id}`)}
-                      className="w-18 bg-yellow-600 hover:bg-yellow-700 text-white px-2 py-1 rounded"
+                      className="w-18 bg-yellow-600 hover:bg-yellow-700 text-white px-2 py-1 rounded cursor-pointer"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(emp.id!)}
-                      className="w-18 bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded"
+                      className="w-18 bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded cursor-pointer"
                     >
                       Delete
                     </button>
@@ -131,6 +133,28 @@ const Employees: React.FC = () => {
               )}
             </tbody>
           </table>
+
+          <div className="flex justify-center mt-4 gap-2">
+            <button
+              disabled={currentPage === 1}
+              onClick={() => fetchEmployees(currentPage - 1)}
+              className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50 cursor-pointer"
+            >
+              Prev
+            </button>
+
+            <span className="px-3 py-1">
+              Page {currentPage} of {lastPage}
+            </span>
+
+            <button
+              disabled={currentPage === lastPage}
+              onClick={() => fetchEmployees(currentPage + 1)}
+              className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50 cursor-pointer"
+            >
+              Next
+            </button>
+          </div>
         </main>
       </div>
     </div>

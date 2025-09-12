@@ -13,7 +13,7 @@ class EmployeeController extends Controller
     public function index()
     {
         return response()->json(
-            Employee::with('department', 'project')->get()
+            Employee::with('department', 'project')->paginate(3)
         );
     }
 
