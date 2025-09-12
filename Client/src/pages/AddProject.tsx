@@ -66,14 +66,14 @@ const AddProject: React.FC = () => {
               placeholder="Project Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="border px-4 py-2 rounded col-span-2 text-md"
+              className="border px-4 py-2 rounded col-span-2 text-sm"
             />
 
             <textarea
               placeholder="Description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="border px-4 py-3 rounded col-span-2 text-md h-30 resize-none"
+              className="border px-4 py-3 rounded col-span-2 text-sm h-30 resize-none"
             />
 
             <button

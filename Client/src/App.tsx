@@ -13,6 +13,8 @@ import EditEmployee from "./pages/EditEmployee"
 import Projects from "./pages/Projects"
 import AddProject from "./pages/AddProject"
 import EditProject from "./pages/EditProject"
+import AddDepartment from "./pages/AddDepartment"
+import EditDepartment from "./pages/EditDepartment"
 
 
 function App() {
@@ -29,19 +31,22 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/departments" element={<Departments />} />
-        <Route path="/employees" element={<Employees />} />
-        <Route path="/employees/add" element={<AddEmployee />} />
-        <Route path="/employees/edit/:id" element={<EditEmployee />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/projects/add" element={<AddProject />} />
-        <Route path="/projects/edit/:id" element={<EditProject />} />
+        
         {isAuthenticated && (
           <>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/users" element={<Users />} />
             <Route path="/permissions" element={<Permissions />} />
+            <Route path="/departments" element={<Departments />} />
+            <Route path="/departments/add" element={<AddDepartment />} />
+            <Route path="/departments/edit/:id" element={<EditDepartment />} />
+            <Route path="/employees" element={<Employees />} />
+            <Route path="/employees/add" element={<AddEmployee />} />
+            <Route path="/employees/edit/:id" element={<EditEmployee />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/add" element={<AddProject />} />
+            <Route path="/projects/edit/:id" element={<EditProject />} />
           </>
         )}
       </Routes>

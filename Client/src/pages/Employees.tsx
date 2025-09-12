@@ -8,6 +8,7 @@ const Employees: React.FC = () => {
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [departments, setDepartments] = useState<Department[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
+  const [search, setSearch] = useState<string>('');
   const navigate = useNavigate();
 
   const fetchEmployees = async () => {
@@ -53,6 +54,11 @@ const Employees: React.FC = () => {
     }
   };
 
+  const filteredEmployees = employees.filter((emp) =>
+    `${emp.first_name} ${emp.last_name}`.toLowerCase().includes(search.toLowerCase()) ||
+    emp.email.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <div className="flex h-screen bg-gray-100">
       <Sidebar />
@@ -61,13 +67,24 @@ const Employees: React.FC = () => {
           <h1 className="text-3xl font-bold text-gray-800">Employees</h1>
           <button
             onClick={() => navigate('/employees/add')}
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded w-40"
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded w-45"
           >
             + Add Employee
           </button>
         </header>
 
         <main className="flex-1 p-6">
+
+          <div className="mb-4 flex justify-start max-w-5xl mx-auto">
+            <input
+              type="text"
+              placeholder="Search by name or email..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="border border-gray-600 rounded px-4 py-2 w-80 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+            />
+          </div>
+
           <table className="w-full border-collapse border border-gray-300 mx-auto max-w-5xl">
             <thead>
               <tr className="bg-gray-200">
@@ -80,7 +97,7 @@ const Employees: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {employees.map((emp) => (
+              {filteredEmployees.map((emp) => (
                 <tr key={emp.id} className="hover:bg-gray-100 border">
                   <td className="p-2 border">{emp.id}</td>
                   <td className="p-2 border">{emp.first_name} {emp.last_name}</td>
@@ -105,6 +122,13 @@ const Employees: React.FC = () => {
                   </td>
                 </tr>
               ))}
+              {filteredEmployees.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="text-center p-4 text-gray-500">
+                    No employees found.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </main>
