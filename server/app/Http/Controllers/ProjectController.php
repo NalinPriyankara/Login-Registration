@@ -10,9 +10,10 @@ class ProjectController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $projects = Project::with('employees')->get();
+        $perPage = $request->input('per_page', 2);
+        $projects = Project::with('employees')->paginate($perPage);
         return response()->json($projects);
     }
 

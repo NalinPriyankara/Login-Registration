@@ -29,10 +29,10 @@ export const createEmployee = (employee: Employee) => axios.post<Employee>(`${AP
 export const updateEmployee = (id: number, employee: Employee) => axios.put<Employee>(`${API_URL}/employees/${id}`, employee);
 export const deleteEmployee = (id: number) => axios.delete(`${API_URL}/employees/${id}`);
 
-export const getProjects = () => axios.get<Project[]>(`${API_URL}/projects/`);
-// export const getProjects = (page: number = 1, perPage: number = 2) => {
-//     return axios.get<PaginatedProjects>(`${API_URL}/projects?page=${page}&per_page=${perPage}`);
-// };
+//export const getProjects = () => axios.get<Project[]>(`${API_URL}/projects/`);
+export const getProjects = (page: number = 1, perPage: number = 2) => {
+    return axios.get<PaginatedProjects>(`${API_URL}/projects?page=${page}&per_page=${perPage}`);
+};
 export const getProjectById = (id: number) => axios.get<Project>(`${API_URL}/projects/${id}`);
 export const createProject = (project: Partial<Project>) => axios.post<Project>(`${API_URL}/projects/`, project);
 export const updateProject = (id: number, project: Partial<Project>) => axios.put<Project>(`${API_URL}/projects/${id}`, project);

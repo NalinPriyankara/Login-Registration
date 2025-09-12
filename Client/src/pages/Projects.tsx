@@ -1,18 +1,25 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
-import type { Project } from '../types/types';
+import type { Project, PaginatedProjects } from '../types/types';
 import { getProjects, deleteProject } from '../services/authService';
 
 const Projects: React.FC = () => {
   const navigate = useNavigate();
   const [projects, setProjects] = useState<Project[]>([]);
   const [search, setSearch] = useState<string>('');
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [lastPage, setLastPage] = useState<number>(1);
+  const [total, setTotal] = useState<number>(0);
+  const [perPage] = useState<number>(2);
 
-  const fetchProjects = async () => {
+  const fetchProjects = async (page: number = 1) => {
     try {
-      const res = await getProjects();
-      setProjects(res.data);
+      const res = await getProjects(page, perPage);
+      setProjects(res.data.data);
+      setCurrentPage(res.data.current_page);
+      setLastPage(res.data.last_page);
+      setTotal(res.data.total);
     } catch (err) {
       console.error(err);
     }
@@ -26,7 +33,11 @@ const Projects: React.FC = () => {
     if (!confirm('Are you sure you want to delete this project?')) return;
     try {
       await deleteProject(id);
-      fetchProjects();
+      if (projects.length === 1 && currentPage > 1) {
+        fetchProjects(currentPage - 1);
+      } else {
+        fetchProjects(currentPage);
+      }
     } catch (err) {
       console.error(err);
     }
@@ -53,7 +64,7 @@ const Projects: React.FC = () => {
 
         <main className="flex-1 p-6">
 
-          <div className="mb-4 flex justify-start max-w-5xl mx-auto">
+          <div className="mb-4 flex justify-between items-center max-w-5xl mx-auto">
             <input
               type="text"
               placeholder="Search by project name..."
@@ -94,8 +105,37 @@ const Projects: React.FC = () => {
                   </td>
                 </tr>
               ))}
+              {filteredProjects.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="text-center p-4 text-gray-500">
+                    {search ? 'No projects match your search' : 'No projects found'}
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
+
+          <div className="flex justify-center mt-4 gap-2">
+            <button
+              disabled={currentPage === 1}
+              onClick={() => fetchProjects(currentPage - 1)}
+              className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50 cursor-pointer"
+            >
+              Prev
+            </button>
+
+            <span className="px-3 py-1">
+              Page {currentPage} of {lastPage}
+            </span>
+
+            <button
+              disabled={currentPage === lastPage}
+              onClick={() => fetchProjects(currentPage + 1)}
+              className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50 cursor-pointer"
+            >
+              Next
+            </button>
+          </div>
         </main>
       </div>
     </div>

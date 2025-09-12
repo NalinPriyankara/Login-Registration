@@ -11,7 +11,7 @@ const Employees: React.FC = () => {
   const [search, setSearch] = useState<string>('');
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [lastPage, setLastPage] = useState<number>(1);
-  const [allDepartments, setAllDepartments] = useState<Department[]>([]); // For storing all departments
+  const [allDepartments, setAllDepartments] = useState<Department[]>([]);
 
   const navigate = useNavigate();
 
@@ -32,9 +32,8 @@ const Employees: React.FC = () => {
       let currentPage = 1;
       let lastPage = 1;
       
-      // Fetch all departments by paginating through all pages
       do {
-        const res = await getDepartments(currentPage, 100); // Use a large per_page value
+        const res = await getDepartments(currentPage, 100);
         allDepts = [...allDepts, ...res.data.data];
         lastPage = res.data.last_page;
         currentPage++;
@@ -49,7 +48,7 @@ const Employees: React.FC = () => {
   const fetchProjects = async () => {
     try {
       const res = await getProjects();
-      setProjects(res.data);
+      setProjects(res.data.data);
     } catch (err) {
       console.error(err);
     }
@@ -57,7 +56,7 @@ const Employees: React.FC = () => {
 
   useEffect(() => {
     fetchEmployees(1);
-    fetchAllDepartments(); // Use the new function that gets all departments
+    fetchAllDepartments();
     fetchProjects();
   }, []);
 

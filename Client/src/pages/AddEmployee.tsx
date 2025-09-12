@@ -26,8 +26,19 @@ const AddEmployee: React.FC = () => {
 
     const fetchProjects = async () => {
         try {
-            const res = await getProjects();
-            setProjects(res.data);
+            // Fetch all projects by paginating through all pages
+            let allProjects: Project[] = [];
+            let currentPage = 1;
+            let lastPage = 1;
+            
+            do {
+                const res = await getProjects(currentPage, 100); // Use a large per_page value
+                allProjects = [...allProjects, ...res.data.data];
+                lastPage = res.data.last_page;
+                currentPage++;
+            } while (currentPage <= lastPage);
+            
+            setProjects(allProjects);
         } catch (err) {
             console.error(err);
         }

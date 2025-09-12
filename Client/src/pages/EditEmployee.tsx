@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import type { Employee, Department, Project } from '../types/types';
+import type { Employee, Department, Project, PaginatedProjects } from '../types/types';
 import { getDepartments, getProjects, updateEmployee, getEmployeeById } from '../services/authService';
 import Sidebar from '../components/Sidebar';
 
@@ -20,12 +20,26 @@ const EditEmployee: React.FC = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
+                // Fetch departments (already paginated)
                 const deptRes = await getDepartments(1, 100);
                 setDepartments(deptRes.data.data);
 
-                const projRes = await getProjects();
-                setProjects(projRes.data);
+                // Fetch projects (now paginated - need to get all pages)
+                let allProjects: Project[] = [];
+                let currentPage = 1;
+                let lastPage = 1;
+                
+                // Fetch all projects by paginating through all pages
+                do {
+                    const projRes = await getProjects(currentPage, 100); // Use a large per_page value
+                    allProjects = [...allProjects, ...projRes.data.data];
+                    lastPage = projRes.data.last_page;
+                    currentPage++;
+                } while (currentPage <= lastPage);
+                
+                setProjects(allProjects);
 
+                // Fetch employee data
                 const empRes = await getEmployeeById(Number(id));
                 const emp = empRes.data;
                 if (emp) {
