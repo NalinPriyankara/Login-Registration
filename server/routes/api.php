@@ -26,3 +26,7 @@ Route::post("login", [AuthController::class, "login"]);
 Route::post("profile", [AuthController::class, "profile"])->middleware('auth:sanctum');
 
 Route::apiResource('projects', ProjectController::class);
+
+Route::get('/employees/{id}', [EmployeeController::class, 'show']);
+Route::get('/departments/{id}', [DepartmentController::class, 'show']);
+Route::get('/projects/{id}', [ProjectController::class, 'show']);

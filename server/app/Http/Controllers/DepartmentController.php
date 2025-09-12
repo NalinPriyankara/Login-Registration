@@ -13,11 +13,14 @@ class DepartmentController extends Controller
     public function index(Request $request)
     {
         $withEmployees = filter_var($request->query('withEmployees', true), FILTER_VALIDATE_BOOLEAN);
+        $perPage = $request->query('per_page', 3);
+
         $query = Department::query();
         if ($withEmployees) {
             $query->with('employees');
         }
-        return response()->json($query->get());
+
+        return response()->json($query->paginate($perPage));
     }
 
     /**

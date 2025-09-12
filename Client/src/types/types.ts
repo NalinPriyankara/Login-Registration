@@ -29,3 +29,17 @@ export interface PaginatedEmployees {
   last_page: number;
   total: number;
 }
+
+export interface PaginatedDepartments {
+  data: Department[];
+  current_page: number;
+  last_page: number;
+  total: number;
+}
+
+export interface PaginatedProjects {
+  data: Project[];
+  current_page: number;
+  last_page: number;
+  total: number;
+}

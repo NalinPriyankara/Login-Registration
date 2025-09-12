@@ -7,12 +7,16 @@ import Sidebar from '../components/Sidebar';
 const Departments: React.FC = () => {
   const [departments, setDepartments] = useState<Department[]>([]);
   const [search, setSearch] = useState<string>('');
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [lastPage, setLastPage] = useState<number>(1);
   const navigate = useNavigate();
 
-  const fetchDepartments = async () => {
+  const fetchDepartments = async (page = 1) => {
     try {
-      const res = await getDepartments();
-      setDepartments(res.data);
+      const res = await getDepartments(page, 3);
+      setDepartments(res.data.data);
+      setCurrentPage(res.data.current_page);
+      setLastPage(res.data.last_page);
     } catch (err) {
       console.error(err);
     }
@@ -26,7 +30,7 @@ const Departments: React.FC = () => {
     if (!confirm('Are you sure you want to delete this department?')) return;
     try {
       await deleteDepartment(id);
-      fetchDepartments();
+      fetchDepartments(currentPage);
     } catch (err) {
       console.error(err);
     }
@@ -99,6 +103,26 @@ const Departments: React.FC = () => {
               )}
             </tbody>
           </table>
+
+          <div className="flex justify-center items-center gap-3 mt-4">
+            <button
+              disabled={currentPage === 1}
+              onClick={() => fetchDepartments(currentPage - 1)}
+              className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
+            >
+              Prev
+            </button>
+            <span className="px-3">
+              Page {currentPage} of {lastPage}
+            </span>
+            <button
+              disabled={currentPage === lastPage}
+              onClick={() => fetchDepartments(currentPage + 1)}
+              className="px-3 py-1 bg-gray-200 rounded disabled:opacity-50"
+            >
+              Next
+            </button>
+          </div>
         </main>
       </div>
     </div>

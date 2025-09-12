@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import type { Department } from '../types/types';
-import { getDepartments, updateDepartment } from '../services/authService';
+import { getDepartmentById, updateDepartment } from '../services/authService';
 import Sidebar from '../components/Sidebar';
 
 const EditDepartment: React.FC = () => {
@@ -10,19 +9,15 @@ const EditDepartment: React.FC = () => {
   const [name, setName] = useState('');
   const [errors, setErrors] = useState<string[]>([]);
 
-  const fetchDepartment = async () => {
-    try {
-      const res = await getDepartments();
-      const dept = res.data.find((d) => d.id === Number(id));
-      if (dept) setName(dept.name);
-      else setErrors(['Department not found']);
-    } catch (err) {
-      console.error(err);
-      setErrors(['Failed to fetch department']);
-    }
-  };
-
   useEffect(() => {
+    const fetchDepartment = async () => {
+      try {
+        const res = await getDepartmentById(Number(id));
+        setName(res.data.name);
+      } catch (err) {
+        console.error(err);
+      }
+    };
     fetchDepartment();
   }, [id]);
 
@@ -69,19 +64,19 @@ const EditDepartment: React.FC = () => {
           )}
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-lg">
-            <h2 className="font-semibold text-2xl mx-auto col-span-2">Edit Department</h2>
+            <h2 className="font-semibold text-2xl mx-auto">Edit Department</h2>
 
             <input
               type="text"
               placeholder="Department Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="border px-3 py-2 rounded w-60"
+              className="border px-3 py-2 rounded"
             />
 
             <button
               type="submit"
-              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded col-span-2"
+              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded"
             >
               Update Department
             </button>

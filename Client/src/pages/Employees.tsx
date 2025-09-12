@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { Employee, Department, Project, PaginatedEmployees } from '../types/types';
+import type { Employee, Department, Project } from '../types/types';
 import { getEmployees, getDepartments, getProjects, deleteEmployee } from '../services/authService';
 import Sidebar from '../components/Sidebar';
 
@@ -9,8 +9,9 @@ const Employees: React.FC = () => {
   const [departments, setDepartments] = useState<Department[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [search, setSearch] = useState<string>('');
-  const [currentPage, setCurrentPage] = useState(1);
-  const [lastPage, setLastPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [lastPage, setLastPage] = useState<number>(1);
+  const [allDepartments, setAllDepartments] = useState<Department[]>([]); // For storing all departments
 
   const navigate = useNavigate();
 
@@ -25,10 +26,21 @@ const Employees: React.FC = () => {
     }
   };
 
-  const fetchDepartments = async () => {
+  const fetchAllDepartments = async () => {
     try {
-      const res = await getDepartments();
-      setDepartments(res.data);
+      let allDepts: Department[] = [];
+      let currentPage = 1;
+      let lastPage = 1;
+      
+      // Fetch all departments by paginating through all pages
+      do {
+        const res = await getDepartments(currentPage, 100); // Use a large per_page value
+        allDepts = [...allDepts, ...res.data.data];
+        lastPage = res.data.last_page;
+        currentPage++;
+      } while (currentPage <= lastPage);
+      
+      setAllDepartments(allDepts);
     } catch (err) {
       console.error(err);
     }
@@ -45,7 +57,7 @@ const Employees: React.FC = () => {
 
   useEffect(() => {
     fetchEmployees(1);
-    fetchDepartments();
+    fetchAllDepartments(); // Use the new function that gets all departments
     fetchProjects();
   }, []);
 
@@ -106,7 +118,7 @@ const Employees: React.FC = () => {
                   <td className="p-2 border">{emp.id}</td>
                   <td className="p-2 border">{emp.first_name} {emp.last_name}</td>
                   <td className="p-2 border">{emp.email}</td>
-                  <td className="p-2 border">{departments.find((d) => d.id === emp.department_id)?.name || '-'}</td>
+                  <td className="p-2 border">{allDepartments.find((d) => d.id === emp.department_id)?.name || '-'}</td>
                   <td className="p-2 border">{emp.project?.name || '-'}</td>
                   <td className="p-2 flex gap-2 justify-center">
                     <button

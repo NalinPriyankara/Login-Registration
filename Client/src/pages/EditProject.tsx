@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import type { Project } from '../types/types';
-import { getProjects, updateProject } from '../services/authService';
+import { getProjectById, updateProject } from '../services/authService';
 
 const EditProject: React.FC = () => {
   const navigate = useNavigate();
@@ -10,21 +10,27 @@ const EditProject: React.FC = () => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [errors, setErrors] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetchProject = async () => {
       try {
-        const projRes = await getProjects();
-        const proj = projRes.data.find((p) => p.id === Number(id));
-        if (proj) {
-          setName(proj.name);
-          setDescription(proj.description || '');
-        }
+        setIsLoading(true);
+        const res = await getProjectById(Number(id));
+        const proj = res.data;
+        setName(proj.name);
+        setDescription(proj.description || '');
       } catch (err) {
         console.error(err);
+        setErrors(['Failed to load project']);
+      } finally {
+        setIsLoading(false);
       }
     };
-    fetchProject();
+    
+    if (id) {
+      fetchProject();
+    }
   }, [id]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -45,6 +51,17 @@ const EditProject: React.FC = () => {
       setErrors(err.response?.data?.errors || ['Something went wrong']);
     }
   };
+
+  if (isLoading) {
+    return (
+      <div className="flex h-screen bg-gray-100">
+        <Sidebar />
+        <div className="flex-1 flex items-center justify-center">
+          <p>Loading project...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-screen bg-gray-100">
@@ -82,6 +99,7 @@ const EditProject: React.FC = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="border px-4 py-3 rounded col-span-2 text-md"
+              required
             />
 
             <textarea

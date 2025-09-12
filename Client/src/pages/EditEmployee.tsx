@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import type { Employee, Department, Project } from '../types/types';
-import { getDepartments, getProjects, updateEmployee, getEmployees } from '../services/authService';
+import { getDepartments, getProjects, updateEmployee, getEmployeeById } from '../services/authService';
 import Sidebar from '../components/Sidebar';
 
 const EditEmployee: React.FC = () => {
@@ -20,14 +20,14 @@ const EditEmployee: React.FC = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const deptRes = await getDepartments();
-                setDepartments(deptRes.data);
+                const deptRes = await getDepartments(1, 100);
+                setDepartments(deptRes.data.data);
 
                 const projRes = await getProjects();
                 setProjects(projRes.data);
 
-                const empRes = await getEmployees();
-                const emp = empRes.data.find((e: Employee) => e.id === Number(id));
+                const empRes = await getEmployeeById(Number(id));
+                const emp = empRes.data;
                 if (emp) {
                     setFirstName(emp.first_name);
                     setLastName(emp.last_name);
@@ -57,7 +57,7 @@ const EditEmployee: React.FC = () => {
                 last_name: lastName,
                 email,
                 department_id: departmentId,
-                project_id: projectId === 0 ? 0 : projectId,
+                project_id: projectId === 0 ? undefined : projectId,
             };
             await updateEmployee(Number(id), employee);
             navigate('/employees');

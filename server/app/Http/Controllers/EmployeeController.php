@@ -38,7 +38,7 @@ class EmployeeController extends Controller
      */
     public function show(string $id)
     {
-        $emp = Employee::with('department')->find($id);
+        $emp = Employee::with('department', 'project')->findOrFail($id);
         if (!$emp) {
             return response()->json(['message' => 'Employee not found'], 404);
         }

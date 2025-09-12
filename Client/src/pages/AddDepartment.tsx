@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { Department } from '../types/types';
 import { createDepartment } from '../services/authService';
 import Sidebar from '../components/Sidebar';
 
